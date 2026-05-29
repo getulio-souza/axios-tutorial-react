@@ -12,7 +12,7 @@ interface User {
 function App() {
 
   //criando uma variavel de estado para receber o get de usuarios (um array de usuarios)
-  const [users, setUsers] = useState([]);
+  const [users, setUsers] = useState<User[]>([]);
 
   const getUsers = `https://jsonplaceholder.typicode.com/posts`
 
@@ -23,10 +23,9 @@ function App() {
       
       .get(getUsers)
 
-      //quando a requisição é feita com sucesso
-      .then((response) => {
+      .then((response)=> {
+        console.log('retorno response:', response)
         setUsers(response.data)
-        return response.data
       })
       
       .catch((error)=> {
@@ -38,8 +37,6 @@ function App() {
         } 
 
       })
-
-      console.log('caiu fora do catch')
     }
   
     fetchData()
@@ -49,24 +46,27 @@ function App() {
   return (
     <>
       <h1>teste com axios</h1>
-      <table>
-        {users.map((item: User)=> {
-          return(
-            <table>
-              <thead>
-                <tr>
-                  <th>{item.title}</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
+        <table>
+          <thead>
+            <tr>
+              <th>id</th>
+              <th>title</th>
+              <th>description</th>
+            </tr>
+          </thead>
+          <tbody>
+            {users.map((item)=> {
+              return(
+                <tr key={item.id}>
+                  <td>{item.id}</td>
+                  <td>{item.title}</td>
                   <td>{item.body}</td>
                 </tr>
-              </tbody>
-            </table>
-          )
-        })}
-      </table>
+              )
+            })}
+            
+          </tbody>
+        </table>
     </>
   )
 }
